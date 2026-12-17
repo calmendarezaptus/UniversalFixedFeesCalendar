@@ -1,4 +1,10 @@
 import type { FixedFee } from '../types'
+// Dirección de otra pantalla de Aptus: en onslate, https://<nombre>.onslate.com/ (igual que siempre); con
+// VITE_PANTALLAS_BASE (p. ej. https://aptuslegal.app/aptus) apunta a <base>/<nombre>/, que sí se puede incrustar en Books y Creator.
+const pantalla = (nombre: string) => {
+  const base = ((import.meta.env ? import.meta.env.VITE_PANTALLAS_BASE as string | undefined : '') || '').replace(/\/+$/, '')
+  return base ? `${base}/${nombre}/` : `https://${nombre}.onslate.com/`
+}
 
 // Función del proyecto Honorarios fijos (FixedFeesForAptusFinancials): fixed_fee_services.
 // Desarrollo usa el proxy de Vite (mismo origen); VITE_API_BASE_URL la reemplaza si se define.
@@ -8,7 +14,7 @@ export const API_BASE = import.meta.env.DEV
   : (import.meta.env.VITE_API_BASE_URL || FALLBACK_API).replace(/\/$/, '')
 
 // Slate de captura de honorarios fijos (Agregar / Editar).
-export const ENTRY_URL = import.meta.env.VITE_FIXED_FEE_ENTRY_URL || 'https://universal-aptus-fixedfeeentry.onslate.com/'
+export const ENTRY_URL = import.meta.env.VITE_FIXED_FEE_ENTRY_URL || pantalla('universal-aptus-fixedfeeentry')
 
 export function entryUrl(orgId: string, cargoId?: number | null): string {
   const origin = new URL(window.location.href)
