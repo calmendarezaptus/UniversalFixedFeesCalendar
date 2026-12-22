@@ -17,6 +17,7 @@ interface FixedFeeListProps {
   events: FixedFee[]
   orgId?: string | null
   onEventClick?: (event: FixedFee) => void
+  onVisibles?: (rows: FixedFee[]) => void // lo que se ve con los filtros del listado (para los totales)
   onEdit?: (event: FixedFee) => void
   onDelete?: (event: FixedFee) => void
 }
@@ -36,7 +37,7 @@ function useStored<T>(key: string, initial: T): [T, React.Dispatch<React.SetStat
   return [value, setValue]
 }
 
-export function FixedFeeList({ events, orgId, onEventClick, onEdit, onDelete }: FixedFeeListProps) {
+export function FixedFeeList({ events, orgId, onEventClick, onVisibles, onEdit, onDelete }: FixedFeeListProps) {
   const id = orgId || new URLSearchParams(window.location.search).get('organization_id')
   const storageKey = (suffix: string) => id ? `aptus_feelist_${suffix}_${id}` : `aptus_feelist_${suffix}`
 
@@ -130,6 +131,7 @@ export function FixedFeeList({ events, orgId, onEventClick, onEdit, onDelete }: 
     }
     return { processedEvents: result, groupedEvents: grouped }
   }, [events, sortConfig, dateRange, descFilter, statusFilter, tipoFilter, groupBy])
+  useEffect(() => { onVisibles?.(processedEvents) }, [processedEvents]) // eslint-disable-line react-hooks/exhaustive-deps
 
   const renderSortIcon = (key: keyof FixedFee) => {
     if (sortConfig.key !== key) return null
@@ -183,7 +185,7 @@ export function FixedFeeList({ events, orgId, onEventClick, onEdit, onDelete }: 
             <MoreVertical className="h-4 w-4" />
           </button>
         </td>
-        <td className={`px-4 py-3 whitespace-nowrap text-slate-600 font-medium ${isSubRow ? 'pl-6 border-l-[3px] border-l-brand-200' : ''}`}>{evt.fecha}</td>
+        <td className={`px-4 py-3 whitespace-nowrap text-slate-600 font-medium ${isSubRow ? 'pl-6 border-l-[3px] border-l-brand-200' : ''}`}>{evt.fecha}<div className="text-[10px] font-semibold text-slate-400" data-folio>#{evt.id}</div></td>
         <td className="px-4 py-3 text-slate-800 font-medium truncate max-w-[240px]" title={evt.concepto}>{evt.concepto}</td>
         <td className="px-4 py-3 text-slate-600 truncate max-w-[180px]" title={evt.cliente_nombre}>{evt.cliente_nombre || <span className="text-slate-400">—</span>}</td>
         <td className="px-4 py-3 text-slate-600 truncate max-w-[200px]" title={evt.proyecto_nombre}>{evt.proyecto_nombre}</td>
