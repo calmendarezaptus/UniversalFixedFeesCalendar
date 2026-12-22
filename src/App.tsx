@@ -13,6 +13,7 @@ import type { Cliente } from './hooks/useClientes'
 import type { Proyecto } from './hooks/useProyectos'
 import { useProyectos } from './hooks/useProyectos'
 import { deleteFee, entryUrl, fetchFees } from './lib/api'
+import { useMonedas } from '@/lib/monedas'
 
 type ViewType = 'month' | 'week' | 'day'
 type DisplayMode = 'list' | 'calendar'
@@ -26,6 +27,8 @@ function writeStored(key: string, value: unknown) {
 
 function App() {
   const [orgId] = useState<string | null>(() => new URLSearchParams(window.location.search).get('organization_id'))
+  // Moneda base del despacho: colores y valores por omisión (DOP en Ríos Legal; MXN si no llega).
+  useMonedas(orgId)
   const [fees, setFees] = useState<FixedFee[]>([])
   const [selectedEvent, setSelectedEvent] = useState<FixedFee | null>(null)
   const [isModalOpen, setIsModalOpen] = useState(false)

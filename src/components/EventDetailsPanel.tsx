@@ -3,6 +3,7 @@ import { X, DollarSign, FileText, Calendar, Briefcase, Tag, CheckCircle2, Activi
 import { Button } from '@/components/ui/button'
 import type { FixedFee } from '../types'
 import { STATUS_LABEL, isFeeFacturado, tipoLabel } from '../types'
+import { monedaBase } from '../lib/monedas'
 
 interface EventDetailsPanelProps {
   event: FixedFee
@@ -20,7 +21,7 @@ export function EventDetailsPanel({ event, onClose, onEdit, onDelete }: EventDet
   }, [onClose])
 
   const formatCurrency = (value: number) => {
-    const formatted = new Intl.NumberFormat('es-MX', { style: 'currency', currency: event.moneda || 'MXN', minimumFractionDigits: 2 }).format(value)
+    const formatted = new Intl.NumberFormat('es-MX', { style: 'currency', currency: event.moneda || monedaBase(), minimumFractionDigits: 2 }).format(value)
     return event.moneda ? `${formatted} ${event.moneda}` : formatted
   }
 

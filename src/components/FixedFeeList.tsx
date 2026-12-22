@@ -9,6 +9,7 @@ import { Input } from '@/components/ui/input'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { Button } from '@/components/ui/button'
 
+import { monedaBase } from '../lib/monedas'
 type SortDirection = 'asc' | 'desc'
 type SortConfig = { key: keyof FixedFee | null, direction: SortDirection }
 
@@ -193,7 +194,7 @@ export function FixedFeeList({ events, orgId, onEventClick, onEdit, onDelete }: 
           </span>
         </td>
         <td className="px-4 py-3 whitespace-nowrap text-center text-slate-600 text-xs">{evt.periodo || <span className="text-slate-400">—</span>}</td>
-        <td className="px-4 py-3 whitespace-nowrap text-center text-slate-600 font-medium text-xs">{evt.moneda || 'MXN'}</td>
+        <td className="px-4 py-3 whitespace-nowrap text-center text-slate-600 font-medium text-xs">{evt.moneda || monedaBase()}</td>
         <td className="px-4 py-3 whitespace-nowrap text-right font-bold text-slate-700">{formatMoney(evt.monto || 0)}</td>
         <td className="px-4 py-3 whitespace-nowrap text-center">
           <span className={`inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-semibold rounded-full border ${statusBadgeClass(evt.status)}`}>
@@ -216,7 +217,7 @@ export function FixedFeeList({ events, orgId, onEventClick, onEdit, onDelete }: 
 
   const HEADERS = ['Fecha', 'Concepto', 'Cliente', 'Proyecto', 'Tipo', 'Periodo', 'Moneda', 'Monto', 'Estado']
   const rowValues = (evt: FixedFee) => [
-    evt.fecha, evt.concepto || '', evt.cliente_nombre || '', evt.proyecto_nombre, tipoLabel(evt), evt.periodo || '', evt.moneda || 'MXN',
+    evt.fecha, evt.concepto || '', evt.cliente_nombre || '', evt.proyecto_nombre, tipoLabel(evt), evt.periodo || '', evt.moneda || monedaBase(),
   ]
 
   const exportToCSV = () => {
