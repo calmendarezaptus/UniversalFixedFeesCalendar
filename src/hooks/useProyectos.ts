@@ -19,7 +19,7 @@ export interface Proyecto {
   honorario_fijo?: number | null
 }
 
-const CACHE_TTL_MS = 6 * 60 * 60 * 1000 // 6 horas en milisegundos
+const CACHE_TTL_MS = 15 * 60 * 1000 // 15 min: un proyecto nuevo o recién ligado aparece pronto en los filtros
 
 export function useProyectos(orgId: string | null) {
   const [proyectos, setProyectos] = useState<Proyecto[]>([])
